@@ -18,6 +18,8 @@ function layout(title: string, active: string, body: string) {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>${title}</title>
+    <meta name="description" content="Sample identity-risk evidence surface from Kinetic Gain: privileged access, guest exposure, service accounts, MFA gaps and board memo packets, on synthetic data." />
+    <link rel="canonical" href="https://identity.kineticgain.com${active === "/" ? "/" : active + "/"}" />
     <style>
       :root{
         --bg:#070a0f; --panel:#0b1220; --line:rgba(120,255,170,.18); --line2:rgba(120,255,170,.10);
@@ -27,7 +29,7 @@ function layout(title: string, active: string, body: string) {
         --mono:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
         --sans:ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
       }
-      *{box-sizing:border-box} html,body{height:100%}
+      *{box-sizing:border-box} html{min-height:100%;background:#05070c} body{min-height:100vh}
       body{
         margin:0; font-family:var(--sans); color:var(--text);
         background:
@@ -96,6 +98,7 @@ function layout(title: string, active: string, body: string) {
       .footer{margin-top:30px; padding-top:14px; border-top:1px dashed var(--line2); display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; font-family:var(--mono); font-size:11px; color:var(--muted2)}
       a{color:inherit}
       code{font-family:var(--mono); font-size:12px; color:var(--cyan); background:rgba(25,199,255,.08); padding:1px 6px; border-radius:5px; border:1px solid rgba(25,199,255,.18)}
+      @media (max-width:760px){.ttbl{display:block;overflow-x:auto}}
     </style>
   </head>
   <body>
@@ -122,7 +125,7 @@ function layout(title: string, active: string, body: string) {
         </section>
         <aside class="side">
           <div class="bluf">
-            <div class="lbl">Commercial Front Door</div>
+            <div class="lbl">Overview</div>
             <p><strong>Board-ready identity intelligence for executives, investors, and operating partners.</strong><br />One surface for exposure, proof gaps, investment priority, and the trust story leadership can defend.</p>
           </div>
           <div class="corr">
@@ -131,7 +134,7 @@ function layout(title: string, active: string, body: string) {
           </div>
           <div class="corr">
             <div class="lbl">Why it matters</div>
-            <p>Leaders looking for <strong>identity exposure, privileged-access discipline, service-account ownership, vendor trust evidence, and board-ready control posture</strong> should see a real executive product, not generic IAM copy.</p>
+            <p><strong>Identity exposure, privileged-access discipline, service-account ownership, vendor trust evidence, and control posture</strong> in one surface.</p>
           </div>
         </aside>
       </div>
@@ -139,7 +142,8 @@ function layout(title: string, active: string, body: string) {
       <div class="footer">
         <div>identity-risk-evidence-ledger · synthetic sample data only</div>
         <div class="footer-links">
-          <a class="meta-chip" href="https://github.com/mizcausevic-dev/">GitHub</a>
+          <a class="meta-chip" href="https://github.com/mizcausevic-dev/identity-risk-evidence-ledger">Source on GitHub</a>
+          <a class="meta-chip" href="https://kineticgain.com/contact/">Contact Kinetic Gain</a>
           <a class="meta-chip" href="https://www.linkedin.com/in/mirzacausevic/">LinkedIn</a>
           <a class="meta-chip" href="https://kineticgain.com/">Kinetic Gain</a>
         </div>
@@ -185,11 +189,11 @@ export function renderOverview() {
 
 export function renderIdentityLane() {
   return layout(
-    "Identity Risk Evidence Ledger — Identity Lane",
+    "Identity Risk Evidence Ledger: Identity Lane",
     "/identity-lane",
     `<section class="section">
         <div class="sh"><h2>Identity Lane</h2><div class="note">owner · exposure · next action</div></div>
-        <table class="ttbl">
+        <table class="ttbl" tabindex="0">
           <thead><tr><th>Lane</th><th>Owner</th><th>Status</th><th>Related findings</th><th>Focus</th><th>Next action</th></tr></thead>
           <tbody>
             ${identityLane().map((lane) => `<tr><td><b>${lane.lane}</b><br />${lane.note}</td><td>${lane.owner}</td><td><span class="st ${severityClass(lane.status)}">${lane.status}</span></td><td>${lane.relatedFindings}</td><td>${lane.focus}</td><td>${lane.nextAction}</td></tr>`).join("")}
@@ -201,11 +205,11 @@ export function renderIdentityLane() {
 
 export function renderRiskEvidence() {
   return layout(
-    "Identity Risk Evidence Ledger — Risk Evidence",
+    "Identity Risk Evidence Ledger: Risk Evidence",
     "/risk-evidence",
     `<section class="section">
         <div class="sh"><h2>Risk Evidence</h2><div class="note">severity · owner · executive subject</div></div>
-        <table class="ttbl">
+        <table class="ttbl" tabindex="0">
           <thead><tr><th>Packet</th><th>Owner</th><th>Evidence family</th><th>Subject</th><th>Message</th></tr></thead>
           <tbody>
             ${riskEvidence().map((finding) => `<tr><td><span class="st ${severityClass(finding.severity)}">${finding.severity}</span><br /><b>${finding.code}</b></td><td>${finding.owner}</td><td>${finding.evidenceFamily ?? "—"}</td><td>${finding.subjectName ?? finding.subject}</td><td>${finding.message}</td></tr>`).join("")}
@@ -217,7 +221,7 @@ export function renderRiskEvidence() {
 
 export function renderBoardMemo() {
   return layout(
-    "Identity Risk Evidence Ledger — Board Memo",
+    "Identity Risk Evidence Ledger: Board Memo",
     "/board-memo",
     `<section class="section">
         <div class="sh"><h2>Board Memo</h2><div class="note">packet readiness · blocker · window</div></div>
@@ -240,7 +244,7 @@ export function renderBoardMemo() {
 
 export function renderVerification() {
   return layout(
-    "Identity Risk Evidence Ledger — Verification",
+    "Identity Risk Evidence Ledger: Verification",
     "/verification",
     `<section class="section">
         <div class="sh"><h2>Verification</h2><div class="note">board-safe claims only</div></div>
@@ -253,7 +257,7 @@ export function renderVerification() {
 
 export function renderDocs() {
   return layout(
-    "Identity Risk Evidence Ledger — Docs",
+    "Identity Risk Evidence Ledger: Docs",
     "/docs",
     `<section class="section">
         <div class="sh"><h2>Docs</h2><div class="note">routes · cli · api</div></div>
