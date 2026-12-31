@@ -1,4 +1,4 @@
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -41,3 +41,5 @@ for (const [relativePath, contents] of Object.entries(files)) {
   mkdirSync(path.dirname(fullPath), { recursive: true });
   writeFileSync(fullPath, contents);
 }
+
+copyFileSync(path.join("assets", "og.png"), path.join(site, "og.png"));

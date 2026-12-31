@@ -101,6 +101,7 @@ function layout(title: string, active: string, body: string) {
       code{font-family:var(--mono); font-size:12px; color:var(--cyan); background:rgba(25,199,255,.08); padding:1px 6px; border-radius:5px; border:1px solid rgba(25,199,255,.18)}
       @media (max-width:760px){.ttbl{display:block;overflow-x:auto}}
     </style>
+    <meta property="og:image" content="https://identity.kineticgain.com/og.png" />
   </head>
   <body>
     <div class="wrap">
@@ -132,7 +133,7 @@ function layout(title: string, active: string, body: string) {
           </div>
           <div class="corr">
             <div class="lbl">Proof Layer</div>
-            <p><strong>Offline analyzer plus executive control surface.</strong><br />This repo reads synthetic identity-risk packets and turns them into score, evidence, memo packets, and diligence-safe findings.</p>
+            <p><strong>Offline analyzer plus executive control surface.</strong><br />The analyzer reads synthetic identity-risk packets and turns them into score, evidence, memo packets, and diligence-safe findings.</p>
           </div>
           <div class="corr">
             <div class="lbl">Why it matters</div>
@@ -252,7 +253,7 @@ export function renderVerification() {
     `<section class="section">
         <div class="sh"><h2>Verification</h2><div class="note">board-safe claims only</div></div>
         <div class="stack">
-          ${verification().map((item, index) => `<div class="src"><div class="src-name">verification ${index + 1}</div><div class="src-tit">${item}</div><p>This surface stays honest about offline exports, synthetic sample data, and board-ready identity posture.</p></div>`).join("")}
+          ${verification().map((item, index) => `<div class="src"><div class="src-name">verification ${index + 1}</div><div class="src-tit">${item}</div><p>Exports are produced offline from synthetic sample data.</p></div>`).join("")}
         </div>
       </section>`
   );
