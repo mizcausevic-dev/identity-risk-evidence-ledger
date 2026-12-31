@@ -1,6 +1,8 @@
 import request from "supertest";
 
-import app from "../src/app.js";
+// app.ts starts a listener unless NODE_ENV is "test", which would keep this script running forever.
+process.env.NODE_ENV = "test";
+const { default: app } = await import("../src/app.js");
 
 const routes = [
   "/",
