@@ -45,7 +45,11 @@ This repo is the board-intelligence shape of Kinetic Gain Embedded for identity 
 ## CLI
 
 ```powershell
-npx identity-risk-evidence-ledger .\fixtures\identity-risk-evidence.json --format markdown
+git clone https://github.com/mizcausevic-dev/identity-risk-evidence-ledger.git
+cd identity-risk-evidence-ledger
+npm ci
+npm run build
+node dist/cli.js .\fixtures\identity-risk-evidence.json --format markdown
 ```
 
 ## Local run

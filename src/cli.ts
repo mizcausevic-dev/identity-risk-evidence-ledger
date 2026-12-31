@@ -8,11 +8,11 @@ function usage() {
   console.log(`identity-risk-evidence-ledger
 
 Usage:
-  npx identity-risk-evidence-ledger <input.json> [--format summary|markdown|json]
+  node dist/cli.js <input.json> [--format summary|markdown|json]
 
 Examples:
-  npx identity-risk-evidence-ledger fixtures/identity-risk-evidence.json --format summary
-  npx identity-risk-evidence-ledger fixtures/identity-risk-evidence-clean.json --format markdown`);
+  node dist/cli.js fixtures/identity-risk-evidence.json --format summary
+  node dist/cli.js fixtures/identity-risk-evidence-clean.json --format markdown`);
 }
 
 const args = process.argv.slice(2);
