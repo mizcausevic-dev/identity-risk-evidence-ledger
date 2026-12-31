@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { boardMemo, identityLane, payload, riskEvidence, summary, verification } from "../src/services/identityRiskEvidenceLedgerService.js";
-import { renderBoardMemo, renderDocs, renderIdentityLane, renderOverview, renderRiskEvidence, renderVerification } from "../src/services/render.js";
+import { renderBoardMemo, renderDocs, renderIdentityLane, renderNotFound, renderOverview, renderRiskEvidence, renderVerification } from "../src/services/render.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const site = path.join(root, "site");
@@ -12,6 +12,7 @@ rmSync(site, { recursive: true, force: true });
 
 const files: Record<string, string> = {
   "index.html": renderOverview(),
+  "404.html": renderNotFound(),
   [path.join("identity-lane", "index.html")]: renderIdentityLane(),
   [path.join("risk-evidence", "index.html")]: renderRiskEvidence(),
   [path.join("board-memo", "index.html")]: renderBoardMemo(),

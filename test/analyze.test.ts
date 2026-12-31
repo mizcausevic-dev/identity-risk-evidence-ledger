@@ -55,4 +55,16 @@ describe("formatters", () => {
     expect(formatMarkdown(report)).toContain("No findings generated.");
     expect(formatSummary(report)).toContain("systems: 2");
   });
+
+  it("reports an empty export as missing evidence, not as clean", () => {
+    const report = analyze({} as IdentityRiskEvidenceExport, { now: NOW });
+    expect(report.currentSnapshots).toBe(0);
+    expect(report.packets).toBe(0);
+    expect(report.findingsList.map((item) => item.code)).toContain("no-current-evidence-snapshot");
+  });
+
+  it("renders a placeholder row when a report has no findings", () => {
+    const report = { ...analyze(fixture("identity-risk-evidence.json"), { now: NOW }), findingsList: [] };
+    expect(formatMarkdown(report)).toContain("No findings generated.");
+  });
 });
